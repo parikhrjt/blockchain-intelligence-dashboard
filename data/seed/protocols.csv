@@ -1,0 +1,6 @@
+slug,name,category,chain
+aave-v3,Aave V3,lending,multi
+uniswap-v3,Uniswap V3,dex,multi
+lido,Lido,staking,multi
+curve-dex,Curve DEX,dex,multi
+makerdao,MakerDAO,lending,ethereum

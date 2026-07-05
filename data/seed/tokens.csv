@@ -1,0 +1,6 @@
+token_id,symbol,name,category
+bitcoin,BTC,Bitcoin,layer1
+ethereum,ETH,Ethereum,layer1
+solana,SOL,Solana,layer1
+chainlink,LINK,Chainlink,oracle
+uniswap,UNI,Uniswap,defi
