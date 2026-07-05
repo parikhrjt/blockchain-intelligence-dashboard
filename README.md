@@ -1,11 +1,14 @@
 # Blockchain Intelligence Dashboard
 
+[![CI](https://github.com/parikhrjt/blockchain-intelligence-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/parikhrjt/blockchain-intelligence-dashboard/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A production-grade blockchain analytics platform that ingests public crypto data, detects whale transactions and market anomalies, and surfaces insights through a FastAPI backend and Streamlit dashboard.
 
 Built as a portfolio project demonstrating end-to-end data engineering: free API integration, PostgreSQL persistence, configurable analytics pipelines, multi-channel alerting, and containerized deployment.
+
+> **Live demo:** Deploy API on [Render](#cloud-deployment) + UI on [Streamlit Cloud](#deploy-ui-on-streamlit-cloud). See [Demo walkthrough](#demo) below.
 
 ---
 
@@ -38,7 +41,7 @@ This dashboard solves that by:
 | **UI** | Streamlit — prices, TVL, whales, risk signals |
 | **Scheduler** | APScheduler background sync (optional) |
 | **Persistence** | PostgreSQL via SQLAlchemy ORM |
-| **Deployment** | Docker Compose (API + UI + PostgreSQL) |
+| **Deployment** | Docker Compose · Render · Streamlit Cloud |
 | **CI** | GitHub Actions — pytest + ruff on every push |
 
 ---
@@ -91,6 +94,83 @@ flowchart TB
     CG --> FETCH
     DL --> FETCH
 ```
+
+---
+
+## Demo
+
+After `docker compose up -d`, the stack auto-seeds mock data. Or trigger manually:
+
+```bash
+export API_URL=http://localhost:8000
+```
+
+### Step 1 — Health check
+
+```bash
+curl -s "$API_URL/health" | python3 -m json.tool
+```
+
+### Step 2 — Sync data (prices, TVL, mock transactions)
+
+```bash
+curl -s -X POST "$API_URL/sync" \
+  -H "Content-Type: application/json" \
+  -d '{"mock_tx_count": 50}' | python3 -m json.tool
+```
+
+> Requires network for CoinGecko/DefiLlama. Docker Compose runs seed automatically on startup.
+
+### Step 3 — Token prices
+
+```bash
+curl -s "$API_URL/prices" | python3 -m json.tool
+```
+
+### Step 4 — Whale wallets
+
+```bash
+curl -s "$API_URL/wallets" | python3 -m json.tool
+```
+
+### Step 5 — Active alerts
+
+```bash
+curl -s "$API_URL/alerts" | python3 -m json.tool
+```
+
+### One-liner smoke test
+
+```bash
+API_URL=http://localhost:8000 \
+  curl -sf "$API_URL/health" && \
+  curl -sf -X POST "$API_URL/sync" -H "Content-Type: application/json" -d '{"mock_tx_count": 10}' && \
+  curl -sf "$API_URL/prices" && \
+  echo "✓ All endpoints OK"
+```
+
+Open http://localhost:8501 for the dashboard.
+
+---
+
+## Cloud Deployment
+
+### Deploy API on Render
+
+1. Connect repo → uses `render.yaml`
+2. Add `DATABASE_URL` (Render PostgreSQL or external)
+3. No API keys required for CoinGecko/DefiLlama
+
+### Deploy UI on Streamlit Cloud
+
+1. Main file: `streamlit_app.py`
+2. Secrets:
+
+```toml
+API_BASE_URL = "https://your-api.onrender.com"
+```
+
+See [`.env.cloud.example`](.env.cloud.example).
 
 ---
 

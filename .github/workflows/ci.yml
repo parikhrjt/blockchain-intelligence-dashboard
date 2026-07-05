@@ -27,6 +27,7 @@ jobs:
 
       - name: Test
         env:
+          PYTHONPATH: .
           DATABASE_URL: sqlite:///:memory:
           SCHEDULER_ENABLED: "false"
         run: pytest tests/ -v --cov=app --cov-report=term-missing

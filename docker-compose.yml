@@ -55,5 +55,21 @@ services:
       api:
         condition: service_healthy
 
+  seed:
+    image: curlimages/curl:8.5.0
+    container_name: blockchain-seed
+    depends_on:
+      api:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        sleep 3
+        curl -sf -X POST http://api:8000/sync \
+          -H 'Content-Type: application/json' \
+          -d '{"mock_tx_count": 50}' || echo 'Seed skipped (API may need network for live prices)'
+    restart: "no"
+
 volumes:
   pgdata:

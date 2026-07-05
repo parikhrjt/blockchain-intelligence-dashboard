@@ -30,11 +30,11 @@ class Settings(BaseSettings):
 
     # PostgreSQL
     postgres_host: str = "localhost"
-    postgres_port: int = 5432
+    postgres_port: int = 5433
     postgres_user: str = "blockchain"
     postgres_password: str = "blockchain"
     postgres_db: str = "blockchain_intel"
-    database_url: str = "postgresql://blockchain:blockchain@localhost:5432/blockchain_intel"
+    database_url: str = "postgresql://blockchain:blockchain@localhost:5433/blockchain_intel"
 
     # External APIs (free, no keys required)
     coingecko_base_url: str = "https://api.coingecko.com/api/v3"
@@ -53,7 +53,7 @@ class Settings(BaseSettings):
     wallet_score_window_days: int = 30
 
     # Scheduler
-    scheduler_enabled: bool = True
+    scheduler_enabled: bool = False
     fetch_interval_minutes: int = 15
 
     # Alerts
